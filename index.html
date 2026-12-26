@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b3c" />
+  <meta name="description" content="洛克王国世界随机商店：翻开五张卡片，发现惊喜装扮。" />
+  <title>皮卡时装 · 随机商店</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span class="eyebrow">PICA FASHION / 01</span><span>每一次翻开，都有新惊喜 ✦</span></div>
+    <div class="shop-scroll" id="shop-scroll" aria-label="随机商店，窄屏可横向滚动">
+      <section class="stage" aria-label="随机商店">
+        <img class="layer" src="./img/58974865-6c0a-44f9-8211-773ab554b2a8.png" alt="" draggable="false" />
+        <img class="layer" src="./img/aa0d7979-b949-40fd-9fee-dcdca38ec1e0.png" alt="" draggable="false" />
+        <img class="layer" src="./img/5ec99c05-c14f-42b0-bfe1-57ad9ee95e03.png" alt="" draggable="false" />
+        <div class="balance balance-stars" aria-label="星币余额" id="balance">177</div>
+        <div class="balance balance-crystals" aria-label="星晶余额" id="crystals">0</div>
+        <button class="hotspot stars-plus" id="add-stars" aria-label="领取体验星币 25 枚" title="领取体验星币 25 枚"></button>
+        <button class="hotspot crystals-plus" id="add-crystals" aria-label="领取体验星晶 10 枚" title="领取体验星晶 10 枚"></button>
+        <button class="hotspot rules-hotspot" id="rules-button" aria-label="查看玩法规则"></button>
+        <button class="hotspot timer-hotspot" id="timer-button" aria-label="查看刷新时间"></button>
+        <button class="hotspot inventory-hotspot" id="inventory-button" aria-label="查看我的装扮"></button>
+        <button class="hotspot refresh-hotspot" id="refresh-button" aria-label="手动刷新本期货架"></button>
+        <button class="hotspot close-hotspot" id="close-button" aria-label="退出商店"></button>
+        <span class="timer-text" id="timer" aria-live="off"></span>
+        <div class="cards" id="cards" aria-label="五个随机商品"></div>
+        <div class="closed" id="closed" hidden><div class="closed-panel"><span class="closed-star">✦</span><p>惊喜还在等你</p><button id="reopen-button">进入随机商店</button></div></div>
+      </section>
+    </div>
+    <div class="underbar"><span><span class="live-dot"></span> 演示商店 · 货币与收藏仅保存在此浏览器</span><span>点击卡片翻开惊喜 <span class="sparkle">✦</span> <span class="mobile-note">左右滑动浏览货架</span></span></div>
+    <div class="actions"><button class="action-button" id="collection-button">✧ 我的装扮 <span id="collection-count">0</span></button><button class="action-button" id="reroll-button">↻ 换一批商品</button></div>
+  </main>
+  <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="关闭">×</button><div class="modal-kicker">PICA FASHION · RANDOM SHOP</div><h2 id="modal-title"></h2><div id="modal-content"></div><div class="modal-actions" id="modal-actions"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
