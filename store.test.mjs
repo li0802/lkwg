@@ -59,3 +59,12 @@ test('countdown formats durations and clamps at zero', () => {
   assert.equal(formatRemaining(60999), '1分01秒');
   assert.equal(formatRemaining(-30), '0分00秒');
 });
+
+test('removed catalog items do not discard credits or remaining collection', () => {
+  const state = { ...newState(catalog, 1000), balance: 32, inventory: ['袜子-0.png', '背包-0.png'] };
+  const reduced = catalog.filter(item => item.image !== state.stock[0].image && item.image !== '背包-0.png');
+  const restored = loadState(reduced, storage(JSON.stringify(state)), 1001);
+  assert.equal(restored.balance, 32);
+  assert.deepEqual(restored.inventory, ['袜子-0.png'].filter(path => reduced.some(item => item.image === path)));
+  assert.ok(restored.stock.every(item => reduced.some(entry => entry.image === item.image)));
+});

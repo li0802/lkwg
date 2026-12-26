@@ -28,14 +28,14 @@ export function loadState(catalog, storage, now = Date.now()) {
     return newState(catalog, now);
   }
   const valid = new Set(catalog.map(item => item.image));
-  if (saved.stock.length !== 5 || saved.stock.some((item, i) =>
-      !item || item.slot !== i || !valid.has(item.image) ||
-      typeof item.revealed !== 'boolean' || typeof item.purchased !== 'boolean') ||
-      saved.inventory.some(image => !valid.has(image))) return newState(catalog, now);
-  if (!Number.isFinite(saved.expiresAt) || saved.expiresAt <= now) {
-    return { ...saved, stock: drawStock(catalog), expiresAt: now + STOCK_DURATION };
+  const inventory = saved.inventory.filter(image => valid.has(image));
+  const stockValid = saved.stock.length === 5 && saved.stock.every((item, i) =>
+    item && item.slot === i && valid.has(item.image) &&
+    typeof item.revealed === 'boolean' && typeof item.purchased === 'boolean');
+  if (!stockValid || !Number.isFinite(saved.expiresAt) || saved.expiresAt <= now) {
+    return { ...saved, inventory, stock: drawStock(catalog), expiresAt: now + STOCK_DURATION };
   }
-  return saved;
+  return { ...saved, inventory };
 }
 
 export function reveal(state, slot) {
