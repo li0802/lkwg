@@ -68,3 +68,10 @@ test('removed catalog items do not discard credits or remaining collection', () 
   assert.deepEqual(restored.inventory, ['袜子-0.png'].filter(path => reduced.some(item => item.image === path)));
   assert.ok(restored.stock.every(item => reduced.some(entry => entry.image === item.image)));
 });
+
+test('denied browser storage falls back to a usable new shop', () => {
+  const denied = { getItem() { throw new Error('Storage blocked'); } };
+  const state = loadState(catalog, denied, 1000);
+  assert.equal(state.stock.length, 5);
+  assert.equal(state.balance, 177);
+});

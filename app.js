@@ -3,6 +3,7 @@ import { STORAGE_KEY, PRICES, loadState, reveal, purchase, refresh, formatRemain
 const $ = selector => document.querySelector(selector);
 const cards = $('#cards');
 const modal = $('#modal');
+const storageReader = { getItem: key => localStorage.getItem(key) };
 let catalog = [];
 let state;
 let lastFocused;
@@ -124,7 +125,7 @@ try {
   const response = await fetch('./catalog.json');
   if (!response.ok) throw new Error('商品列表未能加载');
   catalog = await response.json();
-  state = loadState(catalog, localStorage);
+  state = loadState(catalog, storageReader);
   persist(); render(); setInterval(updateTimer, 1000);
 } catch (error) {
   cards.innerHTML = '<div class="load-error">商品加载失败，请刷新页面重试。</div>';
