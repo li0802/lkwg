@@ -11,6 +11,11 @@ let toastTimer;
 let flipping = false;
 
 function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { notify('浏览器无法保存进度，请检查存储设置'); } }
+function syncState() {
+  let saved;
+  try { saved = storageReader.getItem(STORAGE_KEY); } catch { return; }
+  if (saved && saved !== JSON.stringify(state)) { state = loadState(catalog, storageReader); render(); }
+}
 function notify(text) { const toast = $('#toast'); toast.textContent = text; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800); }
 function imageUrl(path) { return './' + path.split('/').map(encodeURIComponent).join('/'); }
 function lookup(path) { return catalog.find(item => item.image === path); }
@@ -39,7 +44,7 @@ function render() {
 }
 function updateTimer() {
   if (!state) return;
-  if (Date.now() >= state.expiresAt) { state = refresh(state, catalog); persist(); render(); notify('新一批商品已经上架！'); return; }
+  if (Date.now() >= state.expiresAt) { syncState(); if (Date.now() < state.expiresAt) return; state = refresh(state, catalog); persist(); render(); notify('新一批商品已经上架！'); return; }
   const remaining = Math.max(0, Math.ceil((state.expiresAt - Date.now()) / 1000));
   $('#timer').textContent = `${String(Math.floor(remaining / 3600)).padStart(2, '0')}:${String(Math.floor(remaining % 3600 / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
   $('#timer').title = formatRemaining(state.expiresAt - Date.now());
@@ -93,6 +98,8 @@ function showPurchase(slot) {
   openModal('带走这件装扮？', content, [
     { label: '再看看', onClick: closeModal },
     { label: `购买 · ${PRICES[slot]} ✦`, primary: true, onClick: () => {
+      syncState();
+      if (state.stock[slot].image !== item.image) { closeModal(); notify('货架已经更新，请重新选择商品'); return; }
       const outcome = purchase(state, slot);
       if (outcome.result === 'insufficient') { closeModal(); notify('星币不足，点击右上角 + 领取体验星币'); return; }
       if (outcome.result === 'ok') { state = outcome.state; persist(); render(); closeModal(); notify(`${item.name} 已加入我的装扮`); }
@@ -105,7 +112,7 @@ cards.addEventListener('click', event => {
   if (state.stock[slot].revealed) { showPurchase(slot); return; }
   flipping = true;
   card.classList.add('flipping');
-  setTimeout(() => { state = reveal(state, slot); persist(); render(); cards.querySelector(`[data-slot="${slot}"]`)?.focus(); flipping = false; }, 225);
+  setTimeout(() => { syncState(); state = reveal(state, slot); persist(); render(); cards.querySelector(`[data-slot="${slot}"]`)?.focus(); flipping = false; }, 225);
 });
 $('#rules-button').addEventListener('click', showRules);
 $('#timer-button').addEventListener('click', () => openModal('货架刷新时间', `本期剩余 ${formatRemaining(state.expiresAt - Date.now())}。到期后新商品自动上架，已购买的装扮不会消失。`, [{ label: '知道了', onClick: closeModal }]));
@@ -120,6 +127,9 @@ $('#reopen-button').addEventListener('click', () => { $('#closed').hidden = true
 $('#modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeModal(); });
+document.addEventListener('click', () => { if (state) syncState(); }, true);
+window.addEventListener('storage', event => { if (event.key === STORAGE_KEY && state) syncState(); });
+window.addEventListener('focus', () => { if (state) syncState(); });
 
 try {
   const response = await fetch('./catalog.json');
