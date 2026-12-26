@@ -9,12 +9,18 @@ let state;
 let lastFocused;
 let toastTimer;
 let flipping = false;
+let lastAppliedValue = null;
 
-function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { notify('浏览器无法保存进度，请检查存储设置'); } }
+function persist() { try { const value = JSON.stringify(state); localStorage.setItem(STORAGE_KEY, value); lastAppliedValue = value; } catch { notify('浏览器无法保存进度，请检查存储设置'); } }
 function syncState() {
   let saved;
   try { saved = storageReader.getItem(STORAGE_KEY); } catch { return; }
-  if (saved && saved !== JSON.stringify(state)) { state = loadState(catalog, storageReader); render(); }
+  if (saved && saved !== lastAppliedValue) {
+    lastAppliedValue = saved;
+    state = loadState(catalog, storageReader);
+    if (JSON.stringify(state) !== saved) persist();
+    render();
+  }
 }
 function notify(text) { const toast = $('#toast'); toast.textContent = text; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2800); }
 function imageUrl(path) { return './' + path.split('/').map(encodeURIComponent).join('/'); }
@@ -136,6 +142,7 @@ try {
   if (!response.ok) throw new Error('商品列表未能加载');
   catalog = await response.json();
   state = loadState(catalog, storageReader);
+  try { lastAppliedValue = storageReader.getItem(STORAGE_KEY); } catch { /* Memory-only shop. */ }
   persist(); render(); setInterval(updateTimer, 1000);
 } catch (error) {
   cards.innerHTML = '<div class="load-error">商品加载失败，请刷新页面重试。</div>';
