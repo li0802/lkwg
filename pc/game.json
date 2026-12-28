@@ -1,0 +1,10 @@
+{
+  "displayMode": "pc",
+  "deviceOrientation": "landscape",
+  "subPackages": [
+    {
+      "name": "fashion",
+      "root": "fashion"
+    }
+  ]
+}

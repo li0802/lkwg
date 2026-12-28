@@ -1,0 +1,244 @@
+{
+  "steps": [
+    {
+      "id": "feed-0-card1",
+      "name": "翻开第1张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.27949,
+        "y": 0.42838
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.22563,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-1-card2",
+      "name": "翻开第2张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.5,
+        "y": 0.42838
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.44615,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-2-card3",
+      "name": "翻开第3张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.72051,
+        "y": 0.42838
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.66668,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-3-card4",
+      "name": "翻开第4张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.38974,
+        "y": 0.62812
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.33591,
+          "y": 0.5887,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-4-card5",
+      "name": "翻开第5张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.61026,
+        "y": 0.62812
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.5564,
+          "y": 0.5887,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-5-refresh",
+      "name": "刷新后翻回卡背",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.42564,
+        "y": 0.79632
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.22563,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-6-card3",
+      "name": "翻开第3张牌",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.72051,
+        "y": 0.42838
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.66668,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-expand",
+      "name": "点击全屏进入横屏商店",
+      "scene": "feed",
+      "canvas_point": {
+        "x": 0.77,
+        "y": 0.796
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "scene": "detail"
+      }
+    },
+    {
+      "id": "detail-0-card1",
+      "name": "横屏翻开第1张牌",
+      "scene": "detail",
+      "canvas_point": {
+        "x": 0.27017,
+        "y": 0.68333
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.23517,
+          "y": 0.58,
+          "width": 0.07,
+          "height": 0.2,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "detail-4-refresh",
+      "name": "横屏刷新五张牌",
+      "scene": "detail",
+      "canvas_point": {
+        "x": 0.79338,
+        "y": 0.33205
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.23517,
+          "y": 0.58,
+          "width": 0.07,
+          "height": 0.2,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-return-0-card2",
+      "name": "翻开第2张牌",
+      "scene": "feed-return",
+      "canvas_point": {
+        "x": 0.5,
+        "y": 0.42838
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "region_change": {
+          "x": 0.44615,
+          "y": 0.38896,
+          "width": 0.10769,
+          "height": 0.07884,
+          "min_fraction": 0.6
+        }
+      }
+    },
+    {
+      "id": "feed-return-expand",
+      "name": "返回竖屏后再次进入横屏商店",
+      "scene": "feed-return",
+      "canvas_point": {
+        "x": 0.77,
+        "y": 0.796
+      },
+      "gesture": {
+        "type": "tap"
+      },
+      "expect": {
+        "scene": "detail"
+      }
+    }
+  ]
+}

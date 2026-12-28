@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112342">
+<title>随机商店 · 时装翻牌</title>
+<link rel="icon" href="assets/prism.png">
+<style>
+@font-face { font-family:Shop;src:url(fonts/Shop.ttf) format('truetype');font-display:swap; }
+* { box-sizing:border-box; }
+html,body { margin:0;width:100%;height:100%;overflow:hidden;background:#112342; }
+body { padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+canvas { display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent; }
+</style>
+</head>
+<body>
+<canvas role="application" aria-label="随机商店，点牌翻开，点击刷新商店换一批。数字 1 到 5 翻牌，R 或空格刷新商店。">请使用支持 Canvas 的浏览器。</canvas>
+<script src="shop.js"></script>
+</body>
+</html>

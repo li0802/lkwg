@@ -1,0 +1,7 @@
+node_modules/
+.work/
+qa/output/
+mobile/.douyin-interact-bridge-cli/
+pc/.douyin-interact-bridge-cli/
+.douyin-interact-bridge-cli/
+*.log

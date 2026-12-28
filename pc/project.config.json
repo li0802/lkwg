@@ -1,0 +1,7 @@
+{
+  "projectname": "随机商店",
+  "compileType": "game",
+  "setting": {
+    "es6": true
+  }
+}

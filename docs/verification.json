@@ -1,0 +1,459 @@
+{
+  "sdk": "抖音小站 CLI 1.3.1",
+  "validation": "本地模拟器和 Web 浏览器，未做抖音 App 真机验收",
+  "packages": [
+    {
+      "filename": "随机商店-手机端.zip",
+      "bytes": 13268051,
+      "sha256": "97619ff745b8eb79ebbfb958c92a938b92e4312b9d36105aa72f1b5c47bbe556"
+    },
+    {
+      "filename": "随机商店-电脑端.zip",
+      "bytes": 9656955,
+      "sha256": "621bd4f8848b1505e2bc3d0e625bd1d0af611254b90a2f3e4fb9c65ed34b78b7"
+    }
+  ],
+  "simulator": [
+    {
+      "run": "landscape-entry",
+      "ok": true,
+      "version": "1.3.1",
+      "errors": 0,
+      "firstPlayableMs": 77,
+      "viewports": [
+        "844x390",
+        "390x761",
+        "844x390"
+      ],
+      "screens": [
+        {
+          "dpr": 1,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "passed",
+          "steps": [
+            [
+              "feed-0-card1",
+              "passed"
+            ],
+            [
+              "feed-1-card2",
+              "passed"
+            ],
+            [
+              "feed-2-card3",
+              "passed"
+            ],
+            [
+              "feed-3-card4",
+              "passed"
+            ],
+            [
+              "feed-4-card5",
+              "passed"
+            ],
+            [
+              "feed-5-refresh",
+              "passed"
+            ],
+            [
+              "feed-6-card3",
+              "passed"
+            ],
+            [
+              "feed-expand",
+              "passed"
+            ],
+            [
+              "detail-0-card1",
+              "passed"
+            ],
+            [
+              "detail-4-refresh",
+              "passed"
+            ],
+            [
+              "feed-return-0-card2",
+              "passed"
+            ],
+            [
+              "feed-return-expand",
+              "passed"
+            ]
+          ]
+        },
+        {
+          "dpr": 2,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "passed",
+          "steps": [
+            [
+              "feed-0-card1",
+              "passed"
+            ],
+            [
+              "feed-1-card2",
+              "passed"
+            ],
+            [
+              "feed-2-card3",
+              "passed"
+            ],
+            [
+              "feed-3-card4",
+              "passed"
+            ],
+            [
+              "feed-4-card5",
+              "passed"
+            ],
+            [
+              "feed-5-refresh",
+              "passed"
+            ],
+            [
+              "feed-6-card3",
+              "passed"
+            ],
+            [
+              "feed-expand",
+              "passed"
+            ],
+            [
+              "detail-0-card1",
+              "passed"
+            ],
+            [
+              "detail-4-refresh",
+              "passed"
+            ],
+            [
+              "feed-return-0-card2",
+              "passed"
+            ],
+            [
+              "feed-return-expand",
+              "passed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "landscape-hand",
+      "ok": true,
+      "version": "1.3.1",
+      "errors": 0,
+      "firstPlayableMs": 76,
+      "viewports": [
+        "844x390",
+        "390x761",
+        "844x390"
+      ],
+      "screens": [
+        {
+          "dpr": 1,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "passed",
+          "steps": [
+            [
+              "feed-expand",
+              "passed"
+            ],
+            [
+              "detail-wide-0",
+              "passed"
+            ],
+            [
+              "detail-wide-1",
+              "passed"
+            ],
+            [
+              "detail-wide-2",
+              "passed"
+            ],
+            [
+              "detail-wide-3",
+              "passed"
+            ],
+            [
+              "detail-wide-4",
+              "passed"
+            ],
+            [
+              "detail-wide-5",
+              "passed"
+            ],
+            [
+              "detail-wide-6",
+              "passed"
+            ],
+            [
+              "detail-wide-7",
+              "passed"
+            ],
+            [
+              "feed-return-0-card2",
+              "passed"
+            ],
+            [
+              "feed-return-expand",
+              "passed"
+            ]
+          ]
+        },
+        {
+          "dpr": 2,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "passed",
+          "steps": [
+            [
+              "feed-expand",
+              "passed"
+            ],
+            [
+              "detail-wide-0",
+              "passed"
+            ],
+            [
+              "detail-wide-1",
+              "passed"
+            ],
+            [
+              "detail-wide-2",
+              "passed"
+            ],
+            [
+              "detail-wide-3",
+              "passed"
+            ],
+            [
+              "detail-wide-4",
+              "passed"
+            ],
+            [
+              "detail-wide-5",
+              "passed"
+            ],
+            [
+              "detail-wide-6",
+              "passed"
+            ],
+            [
+              "detail-wide-7",
+              "passed"
+            ],
+            [
+              "feed-return-0-card2",
+              "passed"
+            ],
+            [
+              "feed-return-expand",
+              "passed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "run": "landscape-cold",
+      "ok": true,
+      "version": "1.3.1",
+      "errors": 0,
+      "firstPlayableMs": 65,
+      "viewports": [],
+      "screens": [
+        {
+          "dpr": 1,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "not_covered",
+          "actions": "not_covered"
+        },
+        {
+          "dpr": 2,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "not_covered",
+          "actions": "not_covered"
+        }
+      ]
+    },
+    {
+      "run": "pc-release",
+      "ok": true,
+      "version": "1.3.1",
+      "errors": 0,
+      "firstPlayableMs": 9729,
+      "viewports": [],
+      "screens": [
+        {
+          "dpr": 1,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "not_covered"
+        },
+        {
+          "dpr": 2,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "passed",
+          "actions": "not_covered"
+        }
+      ]
+    },
+    {
+      "run": "pc-detail-release",
+      "ok": true,
+      "version": "1.3.1",
+      "errors": 0,
+      "firstPlayableMs": 5916,
+      "viewports": [],
+      "screens": [
+        {
+          "dpr": 1,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "not_covered",
+          "actions": "not_covered"
+        },
+        {
+          "dpr": 2,
+          "start": "passed",
+          "stable": "passed",
+          "sceneChanges": "not_covered",
+          "actions": "not_covered"
+        }
+      ]
+    }
+  ],
+  "webZip": {
+    "filename": "随机商店-Web.zip",
+    "bytes": 13160731,
+    "sha256": "9541d3243eaad24981c069619c226fb727291c42850fb064efa504f5c6494007"
+  },
+  "pcMouseAndKeyboard": [
+    {
+      "name": "01-deck",
+      "expected": "00000",
+      "observed": "00000"
+    },
+    {
+      "name": "02-first-click",
+      "expected": "10000",
+      "observed": "10000"
+    },
+    {
+      "name": "03-key-2",
+      "expected": "11000",
+      "observed": "11000"
+    },
+    {
+      "name": "04-all",
+      "expected": "11111",
+      "observed": "11111"
+    },
+    {
+      "name": "05-refresh",
+      "expected": "00000",
+      "observed": "00000"
+    },
+    {
+      "name": "06-flip-after-refresh",
+      "expected": "00001",
+      "observed": "00001"
+    },
+    {
+      "name": "07-hotkey-refresh",
+      "expected": "00000",
+      "observed": "00000"
+    },
+    {
+      "name": "08-another",
+      "expected": "01000",
+      "observed": "01000"
+    },
+    {
+      "name": "09-resize",
+      "expected": "01000",
+      "observed": "01000"
+    },
+    {
+      "name": "10-resize-click",
+      "expected": "01100",
+      "observed": "01100"
+    }
+  ],
+  "webViewports": [
+    {
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "dpr": 2,
+      "errors": 0
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "dpr": 2,
+      "errors": 0
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "touch": true,
+      "dpr": 2,
+      "errors": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "dpr": 2,
+      "errors": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "dpr": 1,
+      "errors": 0
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "touch": false,
+      "dpr": 1,
+      "errors": 0
+    }
+  ],
+  "sprites": {
+    "count": 895,
+    "sets": 148,
+    "maxMobileError": 2.633,
+    "maxPcError": 5.26
+  }
+}
