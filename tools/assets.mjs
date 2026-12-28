@@ -30,14 +30,26 @@ async function keyed(pipeline,name,mask) {
   return write(sharp(data,{raw:{width:info.width,height:info.height,channels:4}}),name);
 }
 const hud=(r,g,b)=>(Math.max(r,g,b)-45)/55;
-await Promise.all([
-  sharp(layers.night).resize(2380).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toFile(output+'/night.jpg'),
-  write(sprite('cards',515,513,400,698),'back'),
-  keyed(sprite('header',1914,184,682,200),'title',(r,g,b)=>(b-130)/76),
-  write(sprite('book',0,0,548,1260),'book'),
-  keyed(sprite('book',1891,57,55,54),'prism',hud),
-  keyed(sprite('book',2227,60,54,49),'star',hud)
-]);
+// The repository ships ready-to-use UI textures. Re-slice only when the
+// complete set of optional source layers is available locally.
+const inputs=await Promise.all(Object.values(layers).map(file=>fs.stat(file).catch(err=>{
+  if(err.code==='ENOENT')return null;
+  throw err;
+})));
+if(inputs.every(file=>file?.isFile())) {
+  await Promise.all([
+    sharp(layers.night).resize(2380).jpeg({quality:94,chromaSubsampling:'4:4:4'}).toFile(output+'/night.jpg'),
+    write(sprite('cards',515,513,400,698),'back'),
+    keyed(sprite('header',1914,184,682,200),'title',(r,g,b)=>(b-130)/76),
+    write(sprite('book',0,0,548,1260),'book'),
+    keyed(sprite('book',1891,57,55,54),'prism',hud),
+    keyed(sprite('book',2227,60,54,49),'star',hud)
+  ]);
+} else {
+  const textures=['night.jpg','back.png','title.png','book.png','prism.png','star.png'];
+  await Promise.all(textures.map(name=>fs.access(path.join(output,name))));
+  console.log('沿用 mobile/assets 中已有的界面贴图');
+}
 
 // Stable UTF-16 order for the same catalog on Windows and macOS.
 const sources = (await fs.readdir(outfits,{recursive:true})).filter(p=>p.endsWith('.png')).sort();

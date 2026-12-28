@@ -44,7 +44,7 @@
 | **头饰** | **头套** | **玩偶服** | **面饰** |
 | <img src="mobile/assets/items/488.png" width="74" alt="星星眼印象头饰"><br>53 件 | <img src="mobile/assets/items/39.png" width="74" alt="千棘盔印象头套"><br>6 件 | <img src="mobile/assets/items/439.png" width="74" alt="快乐的果实玩偶服"><br>2 件 | <img src="mobile/assets/items/858.png" width="74" alt="魔法学院校服面饰"><br>1 件 |
 
-[148 套原图](./洛克王国女装单件图包/女装单件/) · [素材清单](./洛克王国女装单件图包/清单.txt) · [抽取与价格规则](./mobile/shared/shop.js)
+[148 套原图](./洛克王国女装单件图包/女装单件/) · [单件索引](./mobile/shared/catalog.js) · [抽取与价格规则](./mobile/shared/shop.js)
 
 </details>
 
@@ -61,4 +61,4 @@
 
 ---
 
-本项目是《洛克王国世界》的非官方时装翻牌模拟。卡色和价格仅供演示，不涉及支付或游戏内物品发放。服饰插图来源见[素材清单](./洛克王国女装单件图包/清单.txt)，字体为 [Noto Sans SC 子集](./mobile/fonts/OFL-NotoSansSC.txt)。素材权利归各自权利人所有。
+本项目是《洛克王国世界》的非官方时装翻牌模拟。卡色和价格仅供演示，不涉及支付或游戏内物品发放。服饰插图来自哔哩哔哩 Wiki 的《洛克王国世界》时装图鉴，字体为 [Noto Sans SC 子集](./mobile/fonts/OFL-NotoSansSC.txt)。素材权利归各自权利人所有。
